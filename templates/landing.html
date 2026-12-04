@@ -3,6 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f2f6fa;color:#172b4d;font:16px/1.6 Inter,system-ui,sans-serif}main{width:min(100% - 2rem,68rem);margin:clamp(2rem,7vw,5rem) auto;padding:clamp(1.25rem,4vw,2.5rem);background:#fff;border:1px solid #dce5ef;border-radius:1rem;box-shadow:0 18px 50px #102a4312}h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;margin:0 0 1.5rem}nav{display:flex;flex-wrap:wrap;gap:.75rem}nav a{display:inline-flex;align-items:center;min-height:46px;padding:.7rem 1rem;border-radius:.6rem;background:#e7f0fa;color:#145da0;text-decoration:none;font-weight:700}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-top:2rem}article{padding:1.25rem;border:1px solid #dce5ef;border-radius:.75rem;background:#fbfdff}article h3{margin-top:0;color:#145da0}a:focus-visible{outline:3px solid #d69e36;outline-offset:3px}footer{text-align:center;padding:1.5rem;color:#52657d}@media(max-width:480px){nav a{width:100%}}
 nav a:active{transform:translateY(1px)}article{min-width:0}article p{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+h1,h2,h3{text-wrap:balance}p{ text-wrap:pretty }article{overflow-wrap:anywhere}
 </style></head>
 <body><main><h1>SafeNet RADIUS Manager</h1><nav aria-label="Get started">
   <a href="{{ url_for('login') }}">Sign in</a>
