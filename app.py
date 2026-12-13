@@ -2,6 +2,7 @@ from flask import Flask, render_template, redirect, url_for, flash, request, jso
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from datetime import datetime
 from config import Config
+from config_values import bounded_config_value
 from models import db, BillingPlan, SubscriptionPayment, SessionKick, Withdrawal, VpnServer, Router, Admin, Plan, PlanAttribute, RadUser, RadCheck, RadReply, RadUserGroup, RadGroupCheck, RadGroupReply, RadAcct, Nas, RadPostAuth, Voucher, Package, Payment, Tenant, Gateway, Site, WifidogSession, PlatformSetting, SmsCharge, RateEvent, OmadaCounter
 from forms import LoginForm, AdminForm, PlanForm, PlanAttributeForm, UserForm, NasForm, SearchForm, VoucherGenerateForm, PackageForm, SignupForm, EmailForm, ResetPasswordForm, TenantSettingsForm, TeamMemberForm, GatewayForm, PaymentSettingsForm, WithdrawalForm, PortalSettingsForm
 from flask_wtf.csrf import generate_csrf, validate_csrf
@@ -92,10 +93,13 @@ def _apply_platform_settings(force=False):
         return
     for key, _label, kind, _lo, _hi in PLATFORM_KNOBS:
         raw = rows.get(f'cfg:{key}')
-        try:
-            value = kind(raw) if raw not in (None, '') else _KNOB_DEFAULTS[key]
-        except ValueError:
-            value = _KNOB_DEFAULTS[key]
+        value = bounded_config_value(
+            raw,
+            _KNOB_DEFAULTS[key],
+            kind,
+            _lo,
+            _hi,
+        )
         setattr(Config, key, value)
         app.config[key] = value
 
