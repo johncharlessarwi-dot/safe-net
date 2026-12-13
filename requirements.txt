@@ -6,7 +6,7 @@ WTForms==3.3.2
 PyMySQL==1.2.4
 cryptography==41.0.7
 bcrypt==5.0.0
-python-dotenv==1.0.0
+python-dotenv==1.2.4
 gunicorn==21.2.0
 email-validator==2.4.0
 
