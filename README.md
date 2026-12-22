@@ -353,8 +353,8 @@ DB_ROOT_PASSWORD=replace-with-a-strong-root-password
 
 RADIUS_SECRET=replace-with-a-long-random-radius-secret
 
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=replace-with-a-strong-unique-password
+ADMIN_USERNAME=<unique-admin-username>
+ADMIN_PASSWORD=<unique-random-admin-password>
 ADMIN_EMAIL=admin@example.com
 ```
 
@@ -404,11 +404,9 @@ The URLs above assume the corresponding host-port mappings are present in your C
 
 ### 🔑 Initial Login
 
-Use the administrator credentials configured for your installation.
+SafeNet has no default administrator username or password. Set a unique `ADMIN_USERNAME` and strong `ADMIN_PASSWORD` before starting the application; initialization creates the first administrator from those configured values.
 
-Do not assume that default credentials are identical across repository versions. Verify the actual initialization logic and environment configuration before the first login.
-
-If the application uses a known default password, replace it immediately and ensure that the account cannot be accessed using the old credentials.
+**Existing installations:** keep the exact `SECRET_KEY` already used by that installation during this upgrade. SafeNet derives the encryption key for stored tenant credentials from `SECRET_KEY` when `DATA_ENCRYPTION_KEY` is unset. Changing it can make existing encrypted credentials unreadable. If an older installation relied on the previous built-in development fallback, recover that exact prior value from the previous version's configuration before upgrading; plan any key rotation as a separate decrypt-and-re-encrypt migration.
 
 ---
 
