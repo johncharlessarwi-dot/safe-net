@@ -444,7 +444,7 @@ After creating a plan and assigning it to a user, test with:
 
 ```bash
 # From SafeNet server
-docker exec -it safenet-radius radtest username password localhost 0 testing123
+docker exec -it safenet-radius sh -lc 'radtest username password localhost 0 "$RADIUS_SECRET"'
 
 # Check what attributes are returned
 docker exec -it safenet-radius freeradius -X

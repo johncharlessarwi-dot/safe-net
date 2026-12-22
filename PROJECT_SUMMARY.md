@@ -220,7 +220,7 @@ docker-compose up
 ### Manual Testing
 ```bash
 # RADIUS authentication test
-docker exec -it safenet-radius radtest username password localhost 0 testing123
+docker exec -it safenet-radius sh -lc 'radtest username password localhost 0 "$RADIUS_SECRET"'
 
 # Debug mode
 docker exec -it safenet-radius freeradius -X
