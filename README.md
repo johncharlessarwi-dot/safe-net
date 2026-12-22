@@ -404,7 +404,7 @@ The URLs above assume the corresponding host-port mappings are present in your C
 
 ### 🔑 Initial Login
 
-SafeNet has no default administrator username or password. Set a unique `ADMIN_USERNAME` and strong `ADMIN_PASSWORD` before starting the application; initialization creates the first administrator from those configured values.
+SafeNet has no default administrator username or password. Set a unique `ADMIN_USERNAME` and strong `ADMIN_PASSWORD` before starting the application; initialization creates the first administrator from those configured values. Changing `ADMIN_PASSWORD` in `.env` does **not** reset an existing administrator's stored password. To change an existing account's password, run `docker compose exec web flask create-admin --force` and follow the prompts for that administrator's username, password, and email.
 
 **Existing installations:** keep the exact `SECRET_KEY` already used by that installation during this upgrade. SafeNet derives the encryption key for stored tenant credentials from `SECRET_KEY` when `DATA_ENCRYPTION_KEY` is unset. Changing it can make existing encrypted credentials unreadable. If an older installation relied on the previous built-in development fallback, recover that exact prior value from the previous version's configuration before upgrading; plan any key rotation as a separate decrypt-and-re-encrypt migration.
 
