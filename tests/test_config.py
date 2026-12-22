@@ -25,7 +25,11 @@ class RequiredConfigurationTests(unittest.TestCase):
         env.update({"DB_PASSWORD": "unit-test-database-password"})
         env.update(TEST_VALUES)
         if overrides:
-            env.update(overrides)
+            for name, value in overrides.items():
+                if value is None:
+                    env.pop(name, None)
+                else:
+                    env[name] = value
         env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
         with tempfile.TemporaryDirectory() as cwd:
             return subprocess.run(
@@ -58,8 +62,9 @@ class RequiredConfigurationTests(unittest.TestCase):
 
     def test_database_password_remains_required(self):
         env = os.environ.copy()
-        for name in (*REQUIRED, "DB_PASSWORD"):
+        for name in REQUIRED:
             env.pop(name, None)
+        env.pop("DB_PASSWORD", None)
         env.update(TEST_VALUES)
         env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
         with tempfile.TemporaryDirectory() as cwd:
