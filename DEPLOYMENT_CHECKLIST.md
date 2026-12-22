@@ -17,6 +17,7 @@ Use this checklist to ensure a successful deployment.
 - [ ] Generate strong DB_PASSWORD: `openssl rand -hex 16`
 - [ ] Generate strong DB_ROOT_PASSWORD: `openssl rand -hex 16`
 - [ ] Generate strong RADIUS_SECRET: `openssl rand -hex 16`
+- [ ] Choose a unique ADMIN_USERNAME (no default administrator username exists)
 - [ ] Choose strong ADMIN_PASSWORD (12+ characters)
 - [ ] Document all passwords securely
 
@@ -72,7 +73,7 @@ Use this checklist to ensure a successful deployment.
 ## Testing
 
 ### RADIUS Authentication Test
-- [ ] Run: `docker exec -it safenet-radius radtest testuser testpass123 localhost 0 testing123`
+- [ ] Run: `docker exec -it safenet-radius sh -lc 'radtest testuser testpass123 localhost 0 "$RADIUS_SECRET"'`
 - [ ] Verify "Access-Accept" response
 - [ ] Check for any error messages
 
