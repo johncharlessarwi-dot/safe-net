@@ -101,6 +101,14 @@ ADMIN_EMAIL=admin@yourdomain.com
 
 **Existing installations:** keep the exact `SECRET_KEY` already used by that installation during this upgrade. If `DATA_ENCRYPTION_KEY` is unset, SafeNet derives its encryption key from `SECRET_KEY`; changing it can make previously stored tenant credentials unreadable. If the previous release supplied the key implicitly, recover that exact prior configuration value before upgrading. Perform key rotation only as a separate decrypt-and-re-encrypt migration.
 
+**Existing administrator password:** changing `ADMIN_PASSWORD` in `.env` does not reset or overwrite a password already stored for an existing administrator. To update that account, run the interactive CLI command and follow its prompts:
+
+```bash
+docker compose exec web flask create-admin --force
+```
+
+Use the existing administrator username when prompted. The `--force` option updates the password and email for that username; without it, an existing account is not changed.
+
 ### Step 3: Build Containers
 
 ```bash
