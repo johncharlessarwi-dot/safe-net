@@ -294,7 +294,7 @@ test aaa group radius username testuser password testpass123 new-code
 docker exec -it safenet-radius freeradius -X
 
 # In another terminal, test authentication
-docker exec -it safenet-radius radtest testuser testpass123 localhost 0 testing123
+docker exec -it safenet-radius sh -lc 'radtest testuser testpass123 localhost 0 "$RADIUS_SECRET"'
 
 # Watch debug output for errors
 ```
