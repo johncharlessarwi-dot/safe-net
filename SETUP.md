@@ -80,7 +80,7 @@ cp .env.example .env
 nano .env
 ```
 
-**Required changes in `.env`:**
+**Required changes in `.env` (all values must be explicitly configured):**
 
 ```env
 # Generate a strong secret key (use: openssl rand -hex 32)
@@ -91,13 +91,15 @@ DB_PASSWORD=your-strong-database-password
 DB_ROOT_PASSWORD=your-strong-root-password
 
 # RADIUS secret (use: openssl rand -hex 16)
-RADIUS_SECRET=your-radius-shared-secret
+RADIUS_SECRET=<unique-random-radius-secret>
 
-# Admin credentials
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=YourStrongPassword123!
+# Admin credentials — no default administrator account is created
+ADMIN_USERNAME=<unique-admin-username>
+ADMIN_PASSWORD=<unique-random-admin-password>
 ADMIN_EMAIL=admin@yourdomain.com
 ```
+
+**Existing installations:** keep the exact `SECRET_KEY` already used by that installation during this upgrade. If `DATA_ENCRYPTION_KEY` is unset, SafeNet derives its encryption key from `SECRET_KEY`; changing it can make previously stored tenant credentials unreadable. If the previous release supplied the key implicitly, recover that exact prior configuration value before upgrading. Perform key rotation only as a separate decrypt-and-re-encrypt migration.
 
 ### Step 3: Build Containers
 
@@ -261,7 +263,7 @@ set [ find default=yes ] use-radius=yes
 
 ```bash
 # From SafeNet server
-docker exec -it safenet-radius radtest testuser testpass123 localhost 0 testing123
+docker exec -it safenet-radius sh -lc 'radtest testuser testpass123 localhost 0 "$RADIUS_SECRET"'
 
 # Expected output:
 # Sent Access-Request Id 123 from 0.0.0.0:12345 to 127.0.0.1:1812 length 77
