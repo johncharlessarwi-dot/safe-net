@@ -6,11 +6,20 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _required_env(name):
+    value = os.getenv(name)
+    if value is None or not value.strip():
+        raise RuntimeError(
+            f"{name} is required and must be a non-empty environment variable."
+        )
+    return value
+
+
 class Config:
     """Application configuration"""
     
     # Flask
-    SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production')
+    SECRET_KEY = _required_env('SECRET_KEY')
     FLASK_ENV = os.getenv('FLASK_ENV', 'production')
     
     # Database
@@ -33,11 +42,11 @@ class Config:
     SQLALCHEMY_ECHO = False
     
     # FreeRADIUS
-    RADIUS_SECRET = os.getenv('RADIUS_SECRET', 'testing123')
+    RADIUS_SECRET = _required_env('RADIUS_SECRET')
     
     # Admin
-    ADMIN_USERNAME = os.getenv('ADMIN_USERNAME', 'admin')
-    ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD', 'admin123')
+    ADMIN_USERNAME = _required_env('ADMIN_USERNAME')
+    ADMIN_PASSWORD = _required_env('ADMIN_PASSWORD')
     ADMIN_EMAIL = os.getenv('ADMIN_EMAIL', 'admin@safenet.local')
     
     # Guest Wi-Fi branding (public /portal page and printed vouchers)
