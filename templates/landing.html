@@ -11,7 +11,8 @@ article{position:relative}article::after{content:'🎅';position:absolute;top:7p
   <a href="{{ url_for('docs') }}">Setup guides</a>
 </nav>
 {% if plans %}<section aria-label="Available plans">{% for plan in plans %}<article><h2>{{ plan.name }}</h2>{% if plan.description %}<p>{{ plan.description }}</p>{% endif %}<p><strong>{{ plan.currency }} {{ plan.price }}</strong> per 30 days</p></article>{% endfor %}</section>{% endif %}
-</main><footer>Developed by John Charles Sarwi · <a href="https://wa.me/255698170989">Contact the developer on WhatsApp</a></footer></body></html>
+</main><footer>Developed by John Charles Sarwi · <a href="https://wa.me/255698170989">Contact the developer on WhatsApp</a></footer>  <script src="/static/christmas-theme/christmas-theme.js" defer></script>
+</body></html>
 
 /* Replace emoji decoration with the actual Santa hat. */
 article{position:relative}article::after{content:"" !important;display:block;position:absolute;top:7px;right:8px;width:23px;height:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M7 36C10 18 23 5 43 4c-1 12 5 23 13 31H7Z' fill='%23e53935'/%3E%3Cpath d='M5 34h54v8H5c-3 0-4-8 0-8Z' fill='%23fff'/%3E%3Ccircle cx='44' cy='6' r='5' fill='%23fff'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none}
