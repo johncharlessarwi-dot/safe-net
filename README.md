@@ -1009,3 +1009,13 @@ Explore additional software projects and development work associated with this G
 - **GitHub profile:** https://github.com/johncharlessarwi-dot
 
 ---
+
+---
+
+## 🎉 Welcome 2027
+
+<p align="center">
+  <img src="https://cdn.pixabay.com/animation/2026/12/04/01/50/01-50-50-768_512.gif" alt="Animated Happy New Year 2027 celebration" width="280" />
+</p>
+
+<p align="center"><sub>2027 New Year animation by <a href="https://pixabay.com/gifs/new-year-happy-new-year-festivity-29499/">MissKaLem on Pixabay</a> · Pixabay Content License</sub></p>
